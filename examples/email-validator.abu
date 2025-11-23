@@ -1,0 +1,33 @@
+Create DataStorage as db
+
+show "=== Email Validator ==="
+
+email = prompt("Enter your email:")
+
+show "You entered:"
+show email
+
+format_valid = matches(email, "^[^@]+@[^@]+\\.[^@]+$")
+
+show "Format valid:"
+show format_valid
+
+check format_valid == True:
+    show "Format is valid"
+    parts = split(email, "@")
+    domain_part = parts[1]
+    domain_name = split(domain_part, ".")[0]
+    show "Domain:"
+    show domain_name
+    check domain_name == "gmail":
+        show "Valid Gmail!"
+        store email into db
+    check domain_name == "yahoo":
+        show "Valid Yahoo!"
+        store email into db
+    check domain_name == "outlook":
+        show "Valid Outlook!"
+        store email into db
+
+show "Stored emails:"
+return contents db

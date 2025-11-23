@@ -1,0 +1,38 @@
+# Variables Example
+# Learn how to work with variables in AbuLang
+
+show "=== Variables in AbuLang ==="
+
+# Simple variable assignment
+name = "Abu"
+age = 25
+height = 5.9
+
+show "Name:"
+show name
+
+show "Age:"
+show age
+
+show "Height:"
+show height
+
+# Variable operations
+x = 10
+y = 5
+
+show "x = 10, y = 5"
+
+# Using variables in calculations
+sum = plus(x, y)
+show "x + y ="
+show sum
+
+difference = minus(x, y)
+show "x - y ="
+show difference
+
+# Updating variables
+x = 20
+show "After updating x to 20:"
+show x

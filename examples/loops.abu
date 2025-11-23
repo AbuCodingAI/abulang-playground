@@ -1,0 +1,28 @@
+# Loops Example
+# Learn how to use loops in AbuLang
+
+show "=== For Loop Example ==="
+show "Counting from 0 to 4:"
+
+loopf i in range(5):
+    show i
+
+show ""
+show "=== While Loop Example ==="
+show "Counting down from 5:"
+
+count = 5
+while count > 0:
+    show count
+    count = minus(count, 1)
+
+show "Blast off!"
+
+show ""
+show "=== Nested Loop Example ==="
+show "Multiplication table (3x3):"
+
+loopf i in range(1, 4):
+    loopf j in range(1, 4):
+        result = multi(i, j)
+        show result

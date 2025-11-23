@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbuLang Web IDE</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="description" content="AbuLang - A natural-language programming language">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚀 AbuLang Web IDE</h1>
+            <div class="header-buttons">
+                <button id="helpBtn" class="btn btn-secondary">📖 Help</button>
+                <button id="examplesBtn" class="btn btn-secondary">💡 Examples</button>
+                <button id="clearBtn" class="btn btn-danger">🗑️ Clear</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Editor Section -->
+            <div class="editor-section">
+                <div class="section-header">
+                    <h2>📝 Code Editor</h2>
+                    <div class="editor-controls">
+                        <button id="newBtn" class="btn btn-sm">New</button>
+                        <button id="saveBtn" class="btn btn-sm">Save</button>
+                        <button id="loadBtn" class="btn btn-sm">Load</button>
+                    </div>
+                </div>
+                <textarea id="codeEditor"># Welcome To AbuLang
+// Press help to receive commands
+# Click examples to see practical uses
+// Javascript also works in this IDLE
+# Press save to save your code as a .abu file
+// F5 will run the code
+
+show "Have Fun With AbuLang"
+console.log("Press F12 to view this message")</textarea>
+                <div class="editor-footer">
+                    <button id="runBtn" class="btn btn-primary btn-large">▶️ Run Code (F5)</button>
+                </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="output-section">
+                <div class="section-header">
+                    <h2>📺 Output</h2>
+                    <button id="clearOutputBtn" class="btn btn-sm">Clear Output</button>
+                </div>
+                <div id="output" class="output-console"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>AbuLang v1.0 | Made with ❤️ by Abu | <a href="https://github.com/AbuCodingAI/AbuLangIDLE"
+                    target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>📖 AbuLang Quick Reference</h2>
+            <div class="help-content">
+                <h3>I/O Commands</h3>
+                <code>show "text"</code> - Display output<br>
+                <code>ask "prompt"</code> - Get user input<br>
+
+                <h3>Math Operations</h3>
+                <code>plus(a, b)</code> - Add numbers<br>
+                <code>minus(a, b)</code> - Subtract<br>
+                <code>multi(a, b)</code> - Multiply<br>
+                <code>divid(a, b)</code> - Divide<br>
+
+                <h3>Variables</h3>
+                <code>x = 10</code> - Assign variable<br>
+                <code>x =: 2*y</code> - Inverse walrus (assign & compare)<br>
+
+                <h3>Control Flow</h3>
+                <code>check condition:</code> - If statement<br>
+                <code>loopf i in range(5):</code> - For loop<br>
+                <code>while condition:</code> - While loop<br>
+
+                <h3>Keyboard Shortcuts</h3>
+                <kbd>F5</kbd> - Run code<br>
+                <kbd>Ctrl+S</kbd> - Save code<br>
+                <kbd>Ctrl+Enter</kbd> - Run code<br>
+            </div>
+        </div>
+    </div>
+
+    <!-- Examples Modal -->
+    <div id="examplesModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>💡 Code Examples</h2>
+            <div class="examples-list">
+                <button class="example-btn" data-example="hello-world">Hello World</button>
+                <button class="example-btn" data-example="variables">Variables</button>
+                <button class="example-btn" data-example="loops">Loops</button>
+                <button class="example-btn" data-example="functions">Functions</button>
+                <button class="example-btn" data-example="libraries">Libraries</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="abulang-interpreter.js"></script>
+    <script src="syntax-highlighter.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

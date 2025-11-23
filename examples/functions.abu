@@ -1,0 +1,43 @@
+# Functions Example
+# Learn how to define and use functions in AbuLang
+
+show "=== Function Definition Example ==="
+
+# Define a simple function
+def greet(name):
+    show "Hello,"
+    show name
+    show "Welcome to AbuLang!"
+
+# Call the function
+greet("Abu")
+greet("World")
+
+show ""
+show "=== Function with Return Value ==="
+
+# Function that returns a value
+def square(num):
+    result = multi(num, num)
+    return result
+
+# Use the function
+x = 5
+squared = square(x)
+show "5 squared ="
+show squared
+
+show ""
+show "=== Function with Multiple Parameters ==="
+
+# Function with multiple parameters
+def calculate_area(length, width):
+    area = multi(length, width)
+    return area
+
+# Calculate rectangle area
+length = 10
+width = 5
+area = calculate_area(length, width)
+show "Rectangle area (10 x 5) ="
+show area

@@ -1,0 +1,6 @@
+# Hello World Example
+# This is the simplest AbuLang program
+
+show "Hello, World!"
+show "Welcome to AbuLang!"
+show "Let's start coding!"

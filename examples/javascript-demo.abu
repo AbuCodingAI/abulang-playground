@@ -1,0 +1,44 @@
+# JavaScript in AbuLang Demo
+
+show "=== AbuLang + JavaScript Demo ==="
+
+# AbuLang syntax
+x = 10
+y = 5
+result = plus(x, y)
+show "AbuLang result:"
+show result
+
+# Pure JavaScript works too!
+console.log("JavaScript console.log works!")
+
+# JavaScript variables
+const jsVar = 42
+console.log("JS variable:", jsVar)
+
+# JavaScript arrays
+const arr = [1, 2, 3, 4, 5]
+console.log("JS array:", arr)
+
+# JavaScript functions
+function greet(name) {
+    return "Hello, " + name
+}
+console.log(greet("Abu"))
+
+# Mix AbuLang and JavaScript
+show "Mixed example:"
+const mixed = "JavaScript"
+show mixed
+
+# JavaScript Math
+const pi = Math.PI
+console.log("Pi:", pi)
+const sqrt = Math.sqrt(16)
+console.log("Square root of 16:", sqrt)
+
+# JavaScript Date
+const now = new Date()
+console.log("Current date:", now.toLocaleString())
+
+show "Check the console (F12) to see JavaScript output!"

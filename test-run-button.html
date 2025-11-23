@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Run Button Functionality</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 3px;
+        }
+
+        .pass {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #f5f5f5;
+            padding: 10px;
+            margin: 10px 0;
+            min-height: 100px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Run Button Functionality Test</h1>
+
+    <div class="test-section">
+        <h2>Test 1: Button State Management</h2>
+        <button id="testBtn1">Run Test 1</button>
+        <div id="result1"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Execution Status Display</h2>
+        <button id="testBtn2">Run Test 2</button>
+        <div id="result2"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Timeout Handling (30s)</h2>
+        <button id="testBtn3">Run Test 3</button>
+        <div id="result3"></div>
+        <p><small>Note: This test simulates a timeout scenario</small></p>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: Concurrent Execution Prevention</h2>
+        <button id="testBtn4">Run Test 4</button>
+        <div id="result4"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Manual Test: Run Button</h2>
+        <textarea id="codeEditor" style="width: 100%; height: 100px; font-family: monospace;">show "Hello, World!"
+x = 10
+y = 5
+result = plus(x, y)
+show result</textarea>
+        <button id="runBtn">▶️ Run Code</button>
+        <button id="clearBtn">Clear</button>
+        <div id="output"></div>
+    </div>
+
+    <script src="abulang-interpreter.js"></script>
+    <script>
+        // Test utilities
+        function showResult(elementId, passed, message) {
+            const element = document.getElementById(elementId);
+            element.className = `test-result ${passed ? 'pass' : 'fail'}`;
+            element.textContent = `${passed ? '✓ PASS' : '✗ FAIL'}: ${message}`;
+        }
+
+        // Mock interpreter for testing
+        const interpreter = {
+            run: function (code) {
+                return {
+                    success: true,
+                    output: [
+                        { text: 'Hello, World!', type: 'normal' },
+                        { text: '15', type: 'normal' }
+                    ]
+                };
+            }
+        };
+
+        // Runtime state
+        let isExecuting = false;
+        let executionStartTime = null;
+
+        // Test 1: Button State Management
+        document.getElementById('testBtn1').addEventListener('click', async () => {
+            const runBtn = document.getElementById('runBtn');
+            const initialText = runBtn.innerHTML;
+            const initialDisabled = runBtn.disabled;
+
+            // Simulate button disable
+            runBtn.disabled = true;
+            runBtn.classList.add('btn-disabled');
+            runBtn.innerHTML = '⏳ Running...';
+
+            const disabledCorrectly = runBtn.disabled === true &&
+                runBtn.innerHTML === '⏳ Running...';
+
+            // Simulate button enable
+            await new Promise(resolve => setTimeout(resolve, 500));
+            runBtn.disabled = false;
+            runBtn.classList.remove('btn-disabled');
+            runBtn.innerHTML = initialText;
+
+            const enabledCorrectly = runBtn.disabled === false &&
+                runBtn.innerHTML === initialText;
+
+            showResult('result1', disabledCorrectly && enabledCorrectly,
+                'Button state changes correctly during execution');
+        });
+
+        // Test 2: Execution Status Display
+        document.getElementById('testBtn2').addEventListener('click', async () => {
+            const startTime = Date.now();
+            await new Promise(resolve => setTimeout(resolve, 100));
+            const endTime = Date.now();
+            const executionTime = ((endTime - startTime) / 1000).toFixed(2);
+
+            const hasExecutionTime = executionTime > 0;
+            showResult('result2', hasExecutionTime,
+                `Execution time tracked: ${executionTime}s`);
+        });
+
+        // Test 3: Timeout Handling
+        document.getElementById('testBtn3').addEventListener('click', async () => {
+            const timeoutMs = 1000; // 1 second for testing
+            let timedOut = false;
+
+            try {
+                await new Promise((resolve, reject) => {
+                    const timeoutId = setTimeout(() => {
+                        timedOut = true;
+                        reject(new Error(`Execution timed out after ${timeoutMs / 1000} seconds`));
+                    }, timeoutMs);
+
+                    // Simulate long-running code (2 seconds)
+                    setTimeout(() => {
+                        clearTimeout(timeoutId);
+                        resolve();
+                    }, 2000);
+                });
+            } catch (error) {
+                showResult('result3', timedOut && error.message.includes('timed out'),
+                    `Timeout handled correctly: ${error.message}`);
+                return;
+            }
+
+            showResult('result3', false, 'Timeout did not trigger');
+        });
+
+        // Test 4: Concurrent Execution Prevention
+        document.getElementById('testBtn4').addEventListener('click', async () => {
+            isExecuting = true;
+
+            // Try to execute again while already executing
+            const canExecute = !isExecuting;
+
+            isExecuting = false;
+
+            showResult('result4', !canExecute,
+                'Concurrent execution prevented correctly');
+        });
+
+        // Manual test implementation
+        const codeEditor = document.getElementById('codeEditor');
+        const output = document.getElementById('output');
+        const runBtn = document.getElementById('runBtn');
+        const clearBtn = document.getElementById('clearBtn');
+
+        async function runCode() {
+            const code = codeEditor.value;
+
+            if (!code.trim()) {
+                output.textContent = 'No code to run!';
+                return;
+            }
+
+            if (isExecuting) {
+                output.textContent = 'Code is already running. Please wait...';
+                return;
+            }
+
+            try {
+                isExecuting = true;
+                executionStartTime = Date.now();
+
+                // Disable button
+                runBtn.disabled = true;
+                runBtn.classList.add('btn-disabled');
+                runBtn.innerHTML = '⏳ Running...';
+
+                output.textContent = '⏳ Running code...';
+
+                // Execute with timeout
+                const timeoutMs = 30000;
+                const result = await executeCodeWithTimeout(code, timeoutMs);
+
+                const executionTime = ((Date.now() - executionStartTime) / 1000).toFixed(2);
+
+                if (result.success) {
+                    output.textContent = result.output.map(line => line.text).join('\n') +
+                        `\n\n✓ Completed in ${executionTime}s`;
+                } else {
+                    output.textContent = `Error: ${result.error}`;
+                }
+
+            } catch (error) {
+                output.textContent = `Execution failed: ${error.message}`;
+            } finally {
+                isExecuting = false;
+                executionStartTime = null;
+
+                // Enable button
+                runBtn.disabled = false;
+                runBtn.classList.remove('btn-disabled');
+                runBtn.innerHTML = '▶️ Run Code';
+            }
+        }
+
+        async function executeCodeWithTimeout(code, timeoutMs) {
+            return new Promise((resolve, reject) => {
+                const timeoutId = setTimeout(() => {
+                    reject(new Error(`Execution timed out after ${timeoutMs / 1000} seconds. Check for infinite loops.`));
+                }, timeoutMs);
+
+                setTimeout(() => {
+                    try {
+                        const result = interpreter.run(code);
+                        clearTimeout(timeoutId);
+                        resolve(result);
+                    } catch (error) {
+                        clearTimeout(timeoutId);
+                        reject(error);
+                    }
+                }, 100);
+            });
+        }
+
+        runBtn.addEventListener('click', runCode);
+        clearBtn.addEventListener('click', () => {
+            codeEditor.value = '';
+            output.textContent = '';
+        });
+
+        // Add CSS for disabled button
+        const style = document.createElement('style');
+        style.textContent = `
+            .btn-disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

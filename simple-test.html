@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbuLang Simple Test</title>
+    <style>
+        body {
+            font-family: monospace;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+
+        button {
+            background: #61afef;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #528bcc;
+        }
+
+        .output {
+            background: #000;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            min-height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <img src="image.png" alt="AbuLang Logo" style="display: block; margin: 0 auto 20px; max-width: 200px;">
+    <h1>🧪 AbuLang Simple Test</h1>
+
+    <button onclick="test1()">Test 1: Show</button>
+    <button onclick="test2()">Test 2: Math</button>
+    <button onclick="test3()">Test 3: Loop</button>
+    <button onclick="test4()">Test 4: DataStorage</button>
+    <button onclick="test5()">Test 5: BrowserStorage</button>
+    <button onclick="test6()">Test 6: Functions</button>
+    <button onclick="test7()">Test 7: AbuFileCollector</button>
+    <button onclick="clearOutput()">Clear</button>
+
+    <div class="output" id="output">Click a test button...</div>
+
+    <script src="abulang-interpreter.js"></script>
+    <script>
+        const output = document.getElementById('output');
+        const interpreter = new AbuLangInterpreter();
+
+        function clearOutput() {
+            output.textContent = 'Output cleared.';
+        }
+
+        function displayResult(result) {
+            if (result.success) {
+                output.textContent = result.output.map(o => o.text).join('\n') || 'Success (no output)';
+            } else {
+                output.textContent = 'ERROR: ' + result.error;
+            }
+        }
+
+        function test1() {
+            output.textContent = 'Running Test 1...';
+            try {
+                const result = interpreter.run('show "Hello, World!"');
+                displayResult(result);
+            } catch (e) {
+                output.textContent = 'CRASH: ' + e.message;
+            }
+        }
+
+        function test2() {
+            output.textContent = 'Running Test 2...';
+            try {
+                const result = interpreter.run('x = 10\ny = 5\nresult = plus(x, y)\nshow result');
+                displayResult(result);
+            } catch (e) {
+                output.textContent = 'CRASH: ' + e.message;
+            }
+        }
+
+        function test3() {
+            output.textContent = 'Running Test 3...';
+            try {
+                const result = interpreter.run('loopf i in range(3):\n    show i');
+                displayResult(result);
+            } catch (e) {
+                output.textContent = 'CRASH: ' + e.message;
+            }
+        }
+
+        function test4() {
+            output.textContent = 'Running Test 4...';
+            try {
+                const code = `x = "Hello"
+y = "World"
+abc = "Test"
+Create DataStorage as Al
+store x into Al
+store y into Al
+store abc into Al
+from contents Al isolate ab
+return contents Al
+latest_contents Al 2
+clear Al`;
+                const result = interpreter.run(code);
+                displayResult(result);
+            } catch (e) {
+                output.textContent = 'CRASH: ' + e.message;
+            }
+        }
+
+        function test5() {
+            output.textContent = 'Running Test 5...';
+            try {
+                const code = `testKey = "AbuLang_Test"
+testValue = "Hello from AbuLang!"
+Create BrowserStorage as BS
+store testKey into BS
+console "Stored in browser localStorage"
+console testValue
+show "Check your browser console (F12) for output!"`;
+                const result = interpreter.run(code);
+                displayResult(result);
+            } catch (e) {
+                output.textContent = 'CRASH: ' + e.message;
+            }
+        }
+
+        function test6() {
+            output.textContent = 'Running Test 6...';
+            try {
+                const code = `def printx(arg):
+    show arg
+printx("f")`;
+                const result = interpreter.run(code);
+                displayResult(result);
+            } catch (e) {
+                output.textContent = 'CRASH: ' + e.message;
+            }
+        }
+
+        function test7() {
+            output.textContent = 'Running Test 7...';
+            try {
+                // First save a test file to localStorage
+                localStorage.setItem('abulang_test.abu', 'show "Hello from test file!"');
+
+                const code = `from AbuFile import AbuFileCollector
+collector = AbuFileCollector
+while run collector find("test.abu")
+show "File found and loaded!"`;
+                const result = interpreter.run(code);
+                displayResult(result);
+            } catch (e) {
+                output.textContent = 'CRASH: ' + e.message;
+            }
+        }
+    </script>
+</body>
+
+</html>

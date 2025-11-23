@@ -1,0 +1,57 @@
+# Libraries Example
+# Learn how to use the libra command to import libraries
+
+show "=== Math Library Example ==="
+
+# Import math library
+libra math
+
+# Use math functions
+show "Square root of 16:"
+result = math.sqrt(16)
+show result
+
+show "Pi value:"
+show math.pi
+
+show "Sine of 90 degrees:"
+radians = math.radians(90)
+sine_value = math.sin(radians)
+show sine_value
+
+show ""
+show "=== Statistics Library Example ==="
+
+# Import statistics library
+libra statistics
+
+# Create a list of numbers
+numbers = [10, 20, 30, 40, 50]
+
+show "Numbers:"
+show numbers
+
+show "Mean (average):"
+mean_value = statistics.mean(numbers)
+show mean_value
+
+show "Median:"
+median_value = statistics.median(numbers)
+show median_value
+
+show ""
+show "=== JSON Library Example ==="
+
+# Import json library
+libra json
+
+# Create a dictionary
+data = {"name": "Abu", "age": 11, "language": "AbuLang"}
+
+show "Original data:"
+show data
+
+# Convert to JSON string
+json_string = json.dumps(data)
+show "JSON string:"
+show json_string

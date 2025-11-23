@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbuLang Browser Test</title>
+    <style>
+        body {
+            font-family: 'Consolas', monospace;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+
+        h1 {
+            color: #61afef;
+        }
+
+        .test {
+            background: #282c34;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #98c379;
+        }
+
+        .test.fail {
+            border-left-color: #e06c75;
+        }
+
+        .output {
+            background: #000;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        button {
+            background: #61afef;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #528bcc;
+        }
+    </style>
+</head>
+
+<body>
+    <img src="image.png" alt="AbuLang Logo" style="display: block; margin: 0 auto 20px; max-width: 200px;">
+    <h1>🧪 AbuLang Browser Test Suite</h1>
+    <button onclick="runAllTests()">Run All Tests</button>
+    <button onclick="location.reload()">Reset</button>
+
+    <div id="results"></div>
+
+    <script src="abulang-interpreter.js"></script>
+    <script>
+        const results = document.getElementById('results');
+        let testsPassed = 0;
+        let testsFailed = 0;
+
+        function addTest(name, passed, output, error = null) {
+            const div = document.createElement('div');
+            div.className = 'test' + (passed ? '' : ' fail');
+            div.innerHTML = `
+                <strong>${passed ? '✅' : '❌'} ${name}</strong>
+                <div class="output">${output}</div>
+                ${error ? `<div class="output" style="color: #e06c75;">Error: ${error}</div>` : ''}
+            `;
+            results.appendChild(div);
+
+            if (passed) testsPassed++;
+            else testsFailed++;
+        }
+
+        function runAllTests() {
+            results.innerHTML = '';
+            testsPassed = 0;
+            testsFailed = 0;
+
+            const interpreter = new AbuLangInterpreter();
+
+            // Test 1: Basic show command
+            try {
+                const result = interpreter.run('show "Hello, World!"');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('Basic show command', output === 'Hello, World!', output);
+            } catch (e) {
+                addTest('Basic show command', false, '', e.message);
+            }
+
+            // Test 2: Variable assignment
+            try {
+                const result = interpreter.run('x = 10\nshow x');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('Variable assignment', output === '10', output);
+            } catch (e) {
+                addTest('Variable assignment', false, '', e.message);
+            }
+
+            // Test 3: Math operations
+            try {
+                const result = interpreter.run('result = plus(5, 3)\nshow result');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('Math operations (plus)', output === '8', output);
+            } catch (e) {
+                addTest('Math operations (plus)', false, '', e.message);
+            }
+
+            // Test 4: String operations
+            try {
+                const result = interpreter.run('text = "  hello  "\nresult = strip(text)\nshow result');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('String operations (strip)', output === 'hello', output);
+            } catch (e) {
+                addTest('String operations (strip)', false, '', e.message);
+            }
+
+            // Test 5: If statement
+            try {
+                const result = interpreter.run('x = 10\ncheck x > 5:\n    show "Greater"');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('If statement (check)', output === 'Greater', output);
+            } catch (e) {
+                addTest('If statement (check)', false, '', e.message);
+            }
+
+            // Test 6: For loop
+            try {
+                const result = interpreter.run('loopf i in range(3):\n    show i');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('For loop (loopf)', output === '0\n1\n2', output);
+            } catch (e) {
+                addTest('For loop (loopf)', false, '', e.message);
+            }
+
+            // Test 7: While loop
+            try {
+                const result = interpreter.run('count = 0\nwhile count < 2:\n    show count\n    count = plus(count, 1)');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('While loop', output === '0\n1', output);
+            } catch (e) {
+                addTest('While loop', false, '', e.message);
+            }
+
+            // Test 8: Inverse walrus operator
+            try {
+                const result = interpreter.run('y = 6\nx =: 12');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('Inverse walrus (=:)', output.includes('x>y'), output);
+            } catch (e) {
+                addTest('Inverse walrus (=:)', false, '', e.message);
+            }
+
+            // Test 9: Multiple operations
+            try {
+                const result = interpreter.run('a = 10\nb = 5\nc = minus(a, b)\nd = multi(c, 2)\nshow d');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('Multiple operations', output === '10', output);
+            } catch (e) {
+                addTest('Multiple operations', false, '', e.message);
+            }
+
+            // Test 10: Comments
+            try {
+                const result = interpreter.run('# This is a comment\nshow "Works"');
+                const output = result.output.map(o => o.text).join('\n');
+                addTest('Comments', output === 'Works', output);
+            } catch (e) {
+                addTest('Comments', false, '', e.message);
+            }
+
+            // Summary
+            setTimeout(() => {
+                const summary = document.createElement('div');
+                summary.style.cssText = 'margin-top: 20px; padding: 20px; background: #282c34; border-radius: 5px; font-size: 18px;';
+                summary.innerHTML = `
+                    <strong>Test Results:</strong><br>
+                    ✅ Passed: ${testsPassed}<br>
+                    ❌ Failed: ${testsFailed}<br>
+                    📊 Total: ${testsPassed + testsFailed}
+                `;
+                results.appendChild(summary);
+            }, 100);
+        }
+
+        // Auto-run tests on load
+        window.onload = () => {
+            setTimeout(runAllTests, 500);
+        };
+    </script>
+</body>
+
+</html>
